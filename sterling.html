@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sterline: Design It, Find It</title>
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAScvowxCpceIkLB6TmGEC_887WgzE8o36-5M1Bj5SKKMZ_dyqa0fvHoP09B0EmkbNKNWnm_HuKL629i0&vault=true&intent=subscription" data-sdk-integration-source="button-factory"></script>
+  <style>
+    :root {
+  --bg-dark: #070B14;
+  --bg-card: #0F172A;
+  --bg-input: #090E1A;
+  --border: #1E293B;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --indigo: #6366F1;
+  --fuchsia: #D946EF;
+  --emerald: #10B981;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top left, #17153B 0%, #070B14 55%);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+nav {
+  background: rgba(7, 11, 20, 0.92);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+
+.brand-logo {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--indigo), var(--fuchsia));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900;
+}
+
+.badge-studio {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  background: rgba(99, 102, 241, 0.15); color: #A5B4FC;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.tabs {
+  display: flex; gap: 6px; background: #0B1120;
+  padding: 5px; border-radius: 12px; border: 1px solid var(--border);
+}
+
+.tab-btn {
+  border: none; background: transparent; color: var(--text-muted);
+  padding: 8px 16px; border-radius: 8px; font-weight: 600;
+  font-size: 13px; cursor: pointer; transition: 0.2s;
+}
+
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--indigo), #7C3AED);
+  color: #fff;
+}
+
+.count-pill {
+  background: rgba(255,255,255,0.18); padding: 1px 7px;
+  border-radius: 99px; font-size: 11px; margin-left: 4px;
+}
+
+.status-pill {
+  font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 99px;
+  background: rgba(245, 158, 11, 0.12); color: #FCD34D;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.container { max-width: 1150px; margin: 0 auto; padding: 28px 20px; }
+.grid-main { display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 900px) { .grid-main { grid-template-columns: 5fr 7fr; } }
+
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+}
+
+.eyebrow {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.2px;
+  text-transform: uppercase; color: #818CF8;
+}
+
+h1 { font-size: 24px; font-weight: 800; margin-top: 4px; }
+h2 { font-size: 22px; font-weight: 800; }
+h3 { font-size: 16px; font-weight: 700; }
+.subtitle { color: var(--text-muted); font-size: 13px; margin-top: 6px; }
+
+.field-group { margin-top: 20px; }
+.field-label {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.8px; color: var(--text-muted); margin-bottom: 8px;
+}
+
+.link-btn {
+  background: none; border: none; color: #818CF8;
+  font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline;
+}
+
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cat-btn {
+  padding: 12px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--bg-input); color: var(--text-muted);
+  font-weight: 600; font-size: 13px; cursor: pointer; transition: 0.2s;
+}
+.cat-btn.active {
+  border: 2px solid var(--indigo);
+  background: rgba(99, 102, 241, 0.16);
+  color: #fff;
+}
+
+.upload-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 2px dashed #334155; border-radius: 14px; padding: 22px;
+  background: var(--bg-input); cursor: pointer; text-align: center; transition: 0.2s;
+}
+.upload-box:hover { border-color: var(--indigo); }
+
+select, input[type="text"], input[type="number"], input[type="url"], input[type="email"], input[type="password"], textarea {
+  width: 100%; background: var(--bg-input); border: 1px solid #334155;
+  color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 14px;
+  outline: none;
+}
+select:focus, input:focus, textarea:focus { border-color: var(--indigo); }
+
+.btn-primary {
+  width: 100%; margin-top: 22px; padding: 14px; border: none; border-radius: 14px;
+  background: linear-gradient(135deg, var(--indigo), var(--fuchsia));
+  color: #fff; font-weight: 700; font-size: 15px; cursor: pointer;
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+}
+
+.btn-emerald {
+  width: 100%; margin-top: 14px; padding: 11px; border: none; border-radius: 12px;
+  background: var(--emerald); color: #052E16; font-weight: 800;
+  font-size: 13px; cursor: pointer;
+}
+
+.btn-secondary {
+  width: 100%; padding: 11px; border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.45);
+  background: #1E293B; color: #C7D2FE; font-weight: 700;
+  font-size: 13px; cursor: pointer;
+}
+
+.slider-box {
+  position: relative; width: 100%; height: 320px; border-radius: 14px;
+  overflow: hidden; border: 1px solid var(--border); margin-top: 12px;
+}
+.slider-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.before-layer {
+  position: absolute; top: 0; left: 0; width: 50%; height: 100%;
+  overflow: hidden; border-right: 3px solid #818CF8;
+}
+.tag-after, .tag-before {
+  position: absolute; top: 12px; font-size: 11px; font-weight: 800;
+  padding: 5px 10px; border-radius: 8px;
+}
+.tag-after { right: 12px; background: var(--indigo); color: #fff; }
+.tag-before { left: 12px; background: rgba(7, 11, 20, 0.85); color: #E2E8F0; border: 1px solid #334155; }
+.range-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+input[type="range"] { flex: 1; accent-color: var(--indigo); cursor: ew-resize; }
+
+.art-preview {
+  width: 100%; height: 135px; object-fit: cover; border-radius: 12px;
+  border: 1px solid #334155; margin-top: 10px;
+}
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+.swatch-btn {
+  height: 62px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+  font-family: monospace; font-size: 11px; font-weight: 700; color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8); cursor: pointer;
+}
+
+.bounty-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; gap: 14px; margin-bottom: 22px;
+}
+.bounty-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden; display: flex; flex-direction: column;
+  justify-content: space-between;
+}
+.bounty-img-wrap { position: relative; height: 190px; }
+.bounty-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.budget-tag {
+  position: absolute; top: 12px; left: 12px; background: rgba(7, 11, 20, 0.88);
+  border: 1px solid #334155; color: #A5B4FC; font-size: 12px; font-weight: 700;
+  padding: 5px 10px; border-radius: 99px;
+}
+.bounty-body { padding: 18px; }
+.suggestion-item {
+  background: #0B1120; border: 1px solid var(--border); padding: 10px;
+  border-radius: 10px; margin-top: 8px; display: flex; justify-content: space-between;
+  align-items: center; gap: 8px; font-size: 12px;
+}
+.view-link {
+  background: var(--indigo); color: #fff; text-decoration: none;
+  padding: 5px 10px; border-radius: 8px; font-weight: 700; white-space: nowrap;
+}
+.reply-bar {
+  display: flex; gap: 8px; padding: 12px 18px;
+  background: #090E1A; border-top: 1px solid var(--border);
+}
+.btn-submit-sm {
+  background: var(--emerald); color: #052E16; border: none; border-radius: 10px;
+  padding: 0 14px; font-weight: 800; font-size: 12px; cursor: pointer;
+}
+
+.hidden { display: none !important; }
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; z-index: 100;
+}
+.modal-box {
+  background: var(--bg-card); border: 1px solid #334155;
+  border-radius: 20px; max-width: 440px; width: 100%; padding: 24px;
+}
+.toast {
+  position: fixed; bottom: 20px; right: 20px; background: #1E293B;
+  border: 1px solid var(--indigo); color: #fff; padding: 12px 18px;
+  border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 200;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+  </style>
+</head>
+<body>
+  <nav>
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <span>Sterline: Design It, Find It</span>
+      <span class="badge-studio">STUDIO</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-customizer" onclick="switchTab('customizer')">✨ Vibe Customizer</button>
+      <button class="tab-btn" id="tab-bounty" onclick="switchTab('bounty')">
+        🔍 Can't Find It Board <span class="count-pill" id="bounty-count">2</span>
+      </button>
+    </div>
+
+       <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <span class="status-pill" id="credit-badge" style="cursor: pointer;" onclick="openUpgradeModal()">Sign up for 1 Free Credit</span>
+      <button class="btn-secondary" style="width: auto; padding: 7px 14px;" id="auth-nav-btn" onclick="openAuthModal()">Sign In / Sign Up</button>
+      <div class="status-pill" id="db-status">● Ready (Local / Supabase)</div>
+    </div>
+  </div>
+</nav>
+
+  <!-- VIEW 1: VIBE CUSTOMIZER -->
+<main class="container" id="view-customizer">
+  <div class="grid-main">
+    
+    <!-- Left Controls -->
+    <div class="card">
+      <div class="eyebrow">Sterling: Design It, Find It</div>
+      <h1>Turn Blank Spaces & Parties Into Custom Art</h1>
+      <p class="subtitle">Upload your empty wall, plain outfit, or describe a party theme. Get a live Before/After preview, print-ready art, and decoration ideas.</p>
+
+      <div class="field-group">
+        <div class="field-label">1. What are we styling?</div>
+               <div class="cat-grid">
+          <button class="cat-btn active" id="cat-room" onclick="setCategory('room')">🛋️ Empty Wall / Room</button>
+          <button class="cat-btn" id="cat-outfit" onclick="setCategory('outfit')">🧥 Plain Outfit</button>
+          <button class="cat-btn" id="cat-party" onclick="setCategory('party')">🎉 Party / Event</button>
+        </div>
+        <input type="text" id="party-desc" placeholder="Describe your party, room, or outfit vibe (e.g. 'elegant farewell party with gold balloons')..." style="width: 100%; margin-top: 10px; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0F172A; color: #F8FAFC; box-sizing: border-box;" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">
+          <span>2. Upload Photo</span>
+          <button class="link-btn" onclick="loadSamplePhoto()">Reset Sample Room</button>
+        </div>
+        <label class="upload-box">
+          <div style="font-size: 24px; margin-bottom: 6px;">📸</div>
+          <div id="upload-label" style="font-weight: 700; font-size: 13px;">Click to upload room, outfit, or venue photo</div>
+          <div style="font-size: 11px; color: #64748B; margin-top: 3px;">JPG, PNG, or WEBP</div>
+          <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+        </label>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">3. Target Aesthetic Vibe or Party Description</div>
+        <select id="vibe-select" onchange="updateVibePreview()" style="margin-bottom: 8px;">
+          <option value="terracotta">Warm Minimalist & Terracotta</option>
+          <option value="bauhaus">Bauhaus Geometric Bold</option>
+          <option value="japandi">Japandi Zen & Sage Green</option>
+          <option value="streetwear">Cyberpunk Graphic Streetwear</option>
+          <option value="party-glam">Gold & Pastel Birthday Celebration</option>
+        </select>
+        <input type="text" id="party-desc" placeholder="Describe your party or vibe (e.g. 'neon 80s birthday with balloons')..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0F172A; color: #F8FAFC; box-sizing: border-box;" />
+      </div>
+    <button class="btn-primary" id="generate-btn" onclick="generateVibe()">✨ Generate Preview & Printable Art</button>
+    </div>
+
+    <!-- Right Preview & Outputs -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      
+      <!-- Before / After Slider -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3>Live "After" Decor Preview</h3>
+          <span style="font-size: 12px; color: #94A3B8;">↔ Drag slider to compare</span>
+        </div>
+
+        <div class="slider-box">
+          <img id="after-preview" alt="After Decor" />
+          <span class="tag-after">AFTER AI DECOR</span>
+          <div class="before-layer" id="before-wrapper">
+            <img id="before-preview" alt="Before Room" />
+            <span class="tag-before">BEFORE</span>
+          </div>
+        </div>
+
+        <div class="range-row">
+          <span>BEFORE</span>
+          <input type="range" min="0" max="100" value="50" oninput="slideComparison(this.value)" />
+          <span style="color: #818CF8;">AFTER</span>
+        </div>
+      </div>
+
+      <!-- Printable Art + Palette -->
+      <div class="grid-2">
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="eyebrow" style="color: #34D399;">Print-Ready 300 DPI</span>
+            <h3 style="margin-top: 4px;">Custom Wall Art File</h3>
+            <p class="subtitle">Sized for 18×24" & A3 frames.</p>
+            <img id="printable-thumb" class="art-preview" alt="Printable Art" />
+          </div>
+          <button class="btn-emerald" onclick="downloadPrintable()">⬇ Download Printable Pack</button>
+        </div>
+
+        <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="eyebrow" style="color: #FBBF24;">Color Match DNA</span>
+            <h3 style="margin-top: 4px;">Room Palette Swatches</h3>
+            <p class="subtitle">Click any color to copy hex code.</p>
+            <div class="swatches" id="palette-container"></div>
+          </div>
+          <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #1E293B;">
+            <p style="font-size: 12px; color: #94A3B8; margin-bottom: 8px;">Can't find an item shown in the preview?</p>
+            <button class="btn-secondary" onclick="openBountyModal()">🙋 Can't Find It? Ask Community</button>
+
+          </div>
+        </div>
+      </div>
+
+ <div class="card" id="decor-card" style="display: none;">
+        <span class="eyebrow" style="color: #F472B6;">AI Setup & Shopping List</span>
+        <h3 style="margin-top: 4px;">Suggested Decorations & Items</h3>
+        <p class="subtitle">Recommended items to bring this theme to life.</p>
+        <ul id="decor-suggestions" style="list-style: none; padding: 0; margin-top: 12px; color: #E2E8F0; font-size: 14px;"></ul>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- VIEW 2: "CAN'T FIND IT" COMMUNITY BOUNTY BOARD -->
+<section class="container hidden" id="view-bounty">
+  <div class="card bounty-header">
+    <div>
+      <div class="eyebrow" style="color: #E879F9;">Community Sourcing</div>
+      <h2 style="margin-top: 4px;">"Can't Find It" Bounty Board</h2>
+      <p class="subtitle">Post items from your AI previews so community members can help track them down.</p>
+    </div>
+    <button class="btn-primary" style="width: auto; margin-top: 0; padding: 12px 20px;" onclick="openBountyModal()">+ Post Missing Item</button>
+  </div>
+
+  <div class="grid-2" id="bounty-feed"></div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-backdrop hidden" id="bounty-modal">
+  <div class="modal-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+      <h3>Ask Community to Find Item</h3>
+      <button onclick="closeBountyModal()" style="background:none; border:none; color:#94A3B8; font-size:22px; cursor:pointer;">&times;</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <input type="text" id="req-title" placeholder="Item name (e.g., Terracotta arch print or brass lamp)" />
+      <textarea id="req-desc" rows="3" placeholder="Add size, material, or color details..."></textarea>
+      <div class="grid-2" style="gap: 10px;">
+        <input type="number" id="req-budget" placeholder="Max Budget ($)" />
+        <input type="text" id="req-country" placeholder="Country (e.g., Kuwait)" />
+      </div>
+      <button class="btn-primary" style="margin-top: 6px;" onclick="submitBountyRequest()">Publish to Bounty Board</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<!-- AUTH MODAL -->
+<div class="modal-backdrop hidden" id="auth-modal">
+  <div class="modal-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+      <h3 id="auth-modal-title">Create Your Sterline Account</h3>
+      <button onclick="closeAuthModal()" style="background:none; border:none; color:#94A3B8; font-size:22px; cursor:pointer;">&times;</button>
+    </div>
+    <p class="subtitle" style="margin-bottom: 14px;">Sign up free to get <strong>1 AI design credit</strong>. Upgrade anytime for 50 designs/month.</p>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <input type="email" id="auth-email" placeholder="Email address" />
+      <input type="password" id="auth-password" placeholder="Password (min 6 characters)" />
+      <button class="btn-primary" style="margin-top: 4px;" id="auth-submit-btn" onclick="handleAuthSubmit()">Sign Up & Claim 1 Free Credit</button>
+      <button class="link-btn" id="auth-toggle-btn" onclick="toggleAuthMode()">Already have an account? Log In</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYPAL UPGRADE MODAL -->
+<div class="modal-backdrop hidden" id="upgrade-modal">
+  <div class="modal-box" style="max-width: 460px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <div>
+        <div class="eyebrow" style="color: #FBBF24;">Sterline Pro Membership</div>
+        <h3>Unlock 50 AI Generations / Month</h3>
+      </div>
+      <button onclick="closeUpgradeModal()" style="background:none; border:none; color:#94A3B8; font-size:22px; cursor:pointer;">&times;</button>
+    </div>
+    <p class="subtitle" style="margin-bottom: 16px;">Includes AI Room Makeovers, Outfit Styling, Party Decor Previews, 300 DPI Printable Art & full Community Sourcing Board.</p>
+
+    <div class="card" style="padding: 18px; border: 2px solid var(--indigo); margin-bottom: 14px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 12px; color: #A5B4FC; font-weight: 800;">STERLINE PRO MONTHLY</span>
+        <span style="font-size: 24px; font-weight: 800;">$15<span style="font-size: 13px; color: #94A3B8;">/mo</span></span>
+      </div>
+      <p style="font-size: 12px; color: #94A3B8; margin: 6px 0 14px;">50 AI generations every month. Pause or cancel anytime via PayPal.</p>
+      <div id="paypal-button-container-P-9HU220658S906414WNMZ34HI"></div>
+    </div>
+  </div>
+</div>
+
+<!-- UK COMPANY FOOTER -->
+<footer style="max-width: 1150px; margin: 40px auto 0; padding: 24px 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
+  <div>© 2026 <strong>S ARABIAN LTD</strong> (Company No. 17377405) · Registered Office: 61a Bridge Street, 61 Bridge Street, Kington, United Kingdom, HR5 3DJ.</div>
+  <div style="display: flex; gap: 16px;">
+    <button class="link-btn" onclick="showLegal('privacy')">Privacy Policy (UK GDPR)</button>
+    <button class="link-btn" onclick="showLegal('terms')">Terms of Service</button>
+    <button class="link-btn" onclick="showLegal('refund')">Refund Policy</button>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js"></script>
+  <script>
+    // ==========================================
+// 1. SUPABASE CONFIG (LIVE)
+// ==========================================
+const PROJECT_REF = 'zoqqhfgpjnnneazydnym';
+const SUPABASE_URL = 'https://' + PROJECT_REF + '.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_yqpWWRUu3CO74pd_ncpYFw_C5H7BI5c';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const isSupabaseLive = true;
+
+const badge = document.getElementById('db-status');
+if (badge) {
+  badge.textContent = '● Supabase Connected';
+  badge.style.color = '#34D399';
+  badge.style.borderColor = 'rgba(52, 211, 153, 0.4)';
+}
+
+let currentUser = null;
+let userProfile = { is_pro: false, credits: 0 };
+let isSignUpMode = true;
+
+window.openAuthModal = () => document.getElementById('auth-modal').classList.remove('hidden');
+window.closeAuthModal = () => document.getElementById('auth-modal').classList.add('hidden');
+window.openUpgradeModal = () => document.getElementById('upgrade-modal').classList.remove('hidden');
+window.closeUpgradeModal = () => document.getElementById('upgrade-modal').classList.add('hidden');
+
+window.toggleAuthMode = function() {
+  isSignUpMode = !isSignUpMode;
+  document.getElementById('auth-modal-title').textContent = isSignUpMode ? 'Create Your Sterline Account' : 'Welcome Back';
+  document.getElementById('auth-submit-btn').textContent = isSignUpMode ? 'Sign Up & Claim 1 Free Credit' : 'Log In';
+  document.getElementById('auth-toggle-btn').textContent = isSignUpMode ? 'Already have an account? Log In' : 'Need an account? Sign Up Free';
+};
+
+window.refreshUserState = async function() {
+  const { data: { session } } = await sb.auth.getSession();
+  currentUser = session?.user || null;
+  const navBtn = document.getElementById('auth-nav-btn');
+  const badge = document.getElementById('credit-badge');
+
+  if (!currentUser) {
+    navBtn.textContent = 'Sign In / Sign Up';
+    navBtn.onclick = window.openAuthModal;
+    badge.textContent = 'Sign up for 1 Free Credit';
+    return;
+  }
+
+  navBtn.textContent = 'Log Out (' + currentUser.email.split('@')[0] + ')';
+  navBtn.onclick = async () => {
+    await sb.auth.signOut();
+    window.refreshUserState();
+    window.showToast('Logged out.');
+  };
+
+  const { data: prof } = await sb.from('profiles').select('*').eq('id', currentUser.id).single();
+  if (prof) {
+    userProfile = prof;
+    badge.textContent = prof.is_pro ? `★ Pro (${prof.credits} left)` : `${prof.credits} Free Credit`;
+  }
+};
+
+window.handleAuthSubmit = async function() {
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  if (!email || password.length < 6) return window.showToast('Enter a valid email & 6+ char password.');
+
+  const { error } = isSignUpMode
+    ? await sb.auth.signUp({ email, password })
+    : await sb.auth.signInWithPassword({ email, password });
+
+  if (error) return window.showToast(error.message);
+  window.closeAuthModal();
+  await window.refreshUserState();
+  window.showToast(isSignUpMode ? '🎉 Account created! 1 Free Credit added.' : 'Welcome back!');
+};
+
+window.showLegal = function(type) {
+  const msgs = {
+    privacy: 'Privacy Policy (UK GDPR) — S ARABIAN LTD (Company No. 17377405, 61a Bridge Street, 61 Bridge Street, Kington, United Kingdom, HR5 3DJ) collects your email and uploaded images solely to generate AI previews. Payments are processed securely by PayPal. Request data deletion anytime via support.',
+    terms: 'Terms of Service — Sterline Pro subscriptions ($15/mo) include up to 50 AI generations per month. Operated by S ARABIAN LTD, registered in England & Wales.',
+    refund: 'Refund Policy — You may pause or cancel your PayPal subscription anytime before the next billing cycle. Unused partial periods are non-refundable once AI generation credits have been used.'
+  };
+  alert(msgs[type]);
+};
+
+if (window.paypal) {
+  window.paypal.Buttons({
+    style: { shape: 'pill', color: 'gold', layout: 'vertical', label: 'subscribe' },
+    createSubscription: function(data, actions) {
+      if (!currentUser) {
+        window.closeUpgradeModal();
+        window.openAuthModal();
+        window.showToast('Create your free account first so we can link your PayPal subscription!');
+        return Promise.reject(new Error('Not logged in'));
+      }
+      return actions.subscription.create({
+        plan_id: 'P-9HU220658S906414WNMZ34HI',
+        custom_id: currentUser.id
+      });
+    },
+    onApprove: async function(data) {
+      await sb.from('profiles').update({
+        is_pro: true,
+        credits: 50,
+        paypal_subscription_id: data.subscriptionID,
+        updated_at: new Date().toISOString()
+      }).eq('id', currentUser.id);
+
+      window.closeUpgradeModal();
+      await window.refreshUserState();
+      window.showToast('🎉 Welcome to Sterline Pro! 50 AI generations unlocked.');
+    },
+    onError: function(err) {
+      console.error('PayPal error:', err);
+      window.showToast('PayPal checkout error. Please try again.');
+    }
+  }).render('#paypal-button-container-P-9HU220658S906414WNMZ34HI');
+}
+
+sb.auth.onAuthStateChange(() => window.refreshUserState());
+window.refreshUserState();
+
+// ==========================================
+// 2. SAMPLE CANVAS GENERATOR
+// ==========================================
+function drawRoomCanvas(hasDecor, colors) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 800;
+  canvas.height = 450;
+  const ctx = canvas.getContext('2d');
+  const c1 = colors[0];
+  const c2 = colors[1];
+  const c3 = colors[2];
+  const c4 = colors[3];
+
+  ctx.fillStyle = '#E2E8F0';
+  ctx.fillRect(0, 0, 800, 330);
+  ctx.fillStyle = '#94A3B8';
+  ctx.fillRect(0, 330, 800, 120);
+
+  if (hasDecor) {
+    ctx.fillStyle = '#1E293B';
+    ctx.fillRect(265, 50, 270, 195);
+    ctx.fillStyle = c2;
+    ctx.fillRect(277, 62, 246, 171);
+
+    ctx.fillStyle = c1;
+    ctx.beginPath();
+    ctx.arc(400, 155, 65, Math.PI, 0);
+    ctx.lineTo(465, 233);
+    ctx.lineTo(335, 233);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = c4;
+    ctx.beginPath();
+    ctx.arc(455, 105, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#D97706';
+    ctx.fillRect(615, 130, 8, 200);
+    ctx.fillStyle = c1;
+    ctx.beginPath();
+    ctx.moveTo(585, 135);
+    ctx.lineTo(653, 135);
+    ctx.lineTo(638, 95);
+    ctx.lineTo(600, 95);
+    ctx.closePath();
+    ctx.fill();
+  } else {
+    ctx.fillStyle = '#64748B';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('EMPTY WALL SPACE', 400, 165);
+  }
+
+  ctx.fillStyle = hasDecor ? c3 : '#64748B';
+  ctx.fillRect(230, 285, 340, 75);
+  ctx.fillStyle = hasDecor ? c1 : '#475569';
+  ctx.fillRect(215, 305, 28, 60);
+  ctx.fillRect(557, 305, 28, 60);
+
+  return canvas.toDataURL('image/png');
+}
+
+function drawArtCanvas(colors, label) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 600;
+  canvas.height = 800;
+  const ctx = canvas.getContext('2d');
+  const c1 = colors[0];
+  const c2 = colors[1];
+  const c3 = colors[2];
+  const c4 = colors[3];
+
+  ctx.fillStyle = c2;
+  ctx.fillRect(0, 0, 600, 800);
+
+  ctx.fillStyle = c1;
+  ctx.beginPath();
+  ctx.arc(300, 420, 190, Math.PI, 0);
+  ctx.lineTo(490, 760);
+  ctx.lineTo(110, 760);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = c4;
+  ctx.beginPath();
+  ctx.arc(420, 210, 65, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = c3;
+  ctx.fillRect(110, 560, 380, 110);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = 'bold 26px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(label.toUpperCase(), 300, 625);
+
+  return canvas.toDataURL('image/png');
+}
+
+// ==========================================
+// 3. APP PRESETS & UI CONTROLS
+// ==========================================
+const vibePresets = {
+  terracotta: { name: 'Warm Minimalist', colors: ['#E07A5F', '#F4F1DE', '#3D405B', '#81B29A'] },
+  bauhaus: { name: 'Bauhaus Bold', colors: ['#E63946', '#F1FAEE', '#1D3557', '#FFB703'] },
+  japandi: { name: 'Japandi Sage', colors: ['#588157', '#DAD7CD', '#344E41', '#A3B18A'] },
+  streetwear: { name: 'Cyber Street', colors: ['#7209B7', '#1E1B4B', '#4CC9F0', '#F72585'] }
+};
+
+window.switchTab = function(tab) {
+  document.getElementById('view-customizer').classList.toggle('hidden', tab !== 'customizer');
+  document.getElementById('view-bounty').classList.toggle('hidden', tab !== 'bounty');
+  document.getElementById('tab-customizer').classList.toggle('active', tab === 'customizer');
+  document.getElementById('tab-bounty').classList.toggle('active', tab === 'bounty');
+  if (tab === 'bounty') window.loadBounties();
+};
+
+window.setCategory = function(cat) {
+  document.getElementById('cat-room').classList.toggle('active', cat === 'room');
+  document.getElementById('cat-outfit').classList.toggle('active', cat === 'outfit');
+  const partyBtn = document.getElementById('cat-party');
+  if (partyBtn) partyBtn.classList.toggle('active', cat === 'party');
+
+  const label = document.getElementById('upload-label');
+  if (label) {
+    if (cat === 'room') label.textContent = 'Click to upload room or outfit photo';
+    else if (cat === 'outfit') label.textContent = 'Click to upload plain outfit photo';
+    else label.textContent = 'Click to upload party venue photo (optional)';
+  }
+};
+
+window.loadSamplePhoto = function() {
+  document.getElementById('before-preview').src = drawRoomCanvas(false, vibePresets.terracotta.colors);
+  document.getElementById('upload-label').textContent = 'Sample_Empty_Wall.png loaded';
+};
+
+window.handlePhotoUpload = function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  document.getElementById('upload-label').textContent = 'Loaded: ' + file.name;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('before-preview').src = e.target.result;
+    window.showToast('Photo loaded into Before slider!');
+  };
+  reader.readAsDataURL(file);
+};
+
+window.slideComparison = function(val) {
+  document.getElementById('before-wrapper').style.width = val + '%';
+};
+
+window.updateVibePreview = function() {
+  const key = document.getElementById('vibe-select').value;
+  const preset = vibePresets[key] || {
+    name: 'Gold & Pastel Celebration',
+    colors: ['#F59E0B', '#FDE68A', '#F472B6', '#FFFBEB']
+  };
+  document.getElementById('after-preview').src = drawRoomCanvas(true, preset.colors);
+  document.getElementById('printable-thumb').src = drawArtCanvas(preset.colors, preset.name);
+
+  const container = document.getElementById('palette-container');
+  container.innerHTML = '';
+  preset.colors.forEach(function(hex) {
+    const btn = document.createElement('button');
+    btn.className = 'swatch-btn';
+    btn.style.background = hex;
+    btn.textContent = hex;
+    btn.onclick = function() { window.copyHex(hex); };
+    container.appendChild(btn);
+  });
+};
+
+// ==========================================
+// 4. LIVE GEMINI AI GENERATION
+// ==========================================
+
+ window.generateVibe = async function() {
+  const btn = document.getElementById('generate-btn');
+
+  const isParty = document.getElementById('cat-party')?.classList.contains('active');
+  const isRoom = document.getElementById('cat-room')?.classList.contains('active');
+  const dropdownText = document.getElementById('vibe-select').selectedOptions[0].text;
+  const customDesc = (document.getElementById('party-desc')?.value || '').trim();
+  const vibeText = customDesc.length > 0 ? customDesc : dropdownText;
+
+  const beforeSrc = document.getElementById('before-preview').src;
+
+  let imageBase64 = null;
+  let mimeType = 'image/png';
+  if (beforeSrc.startsWith('data:')) {
+    const split = beforeSrc.split(',');
+    mimeType = split[0].match(/:(.*?);/)[1];
+    imageBase64 = split[1];
+  }
+
+  if (!currentUser) {
+    window.openAuthModal();
+    return window.showToast('Sign up free to claim 1 AI design credit!');
+  }
+  if (userProfile.credits <= 0) {
+    window.openUpgradeModal();
+    return;
+  }
+
+  btn.textContent = '⏳ Designing Vibe & Decoration Ideas...';
+  btn.disabled = true;
+  try {
+
+         // 1. Secure Text AI via Supabase Edge Function (extracts colors & party/room items)
+    let spaceDetails = isParty
+      ? 'spacious event venue ready for party styling'
+      : (isRoom ? 'modern living room with a blank wall' : 'clean minimalist outfit');
+    let extractedColors = null;
+    let suggestedDecor = [];
+    const sbHost = ['zoqqhfgpjnnneazydnym', 'supabase', 'co'].join('.');
+    const EDGE_URL = `https://${sbHost}/functions/v1/generate-vibe-`;
+    const { data: { session } } = await sb.auth.getSession();
+    const authHeaders = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + (session?.access_token || '')
+    };
+
+    try {
+      const prompt = 'Return ONLY valid JSON with three keys: ' +
+        '"summary" (10 words describing a ' + vibeText + ' setup), ' +
+        '"colors" (array of 4 matching hex codes like ["#E07A5F","#F4F1DE","#3D405B","#81B29A"]), and ' +
+        '"decorItems" (array of 4 specific decoration items or supplies needed for "' + vibeText + '").';
+
+      const tRes = await fetch(EDGE_URL, {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({ type: 'text', prompt: prompt })
+      });
+
+      if (tRes.ok) {
+        const tData = await tRes.json();
+        const cleanJson = (tData.text || '').replace(/```json|```/g, '').trim();
+        const parsed = JSON.parse(cleanJson);
+        if (parsed.summary) spaceDetails = parsed.summary;
+        if (Array.isArray(parsed.colors) && parsed.colors.length === 4) extractedColors = parsed.colors;
+        if (Array.isArray(parsed.decorItems)) suggestedDecor = parsed.decorItems;
+      }
+    } catch (e) {
+      console.warn('Text AI fallback used:', e);
+    }
+
+    // 2. Image AI via Edge Function
+    const seed1 = Math.floor(Math.random() * 999999);
+    const seed2 = Math.floor(Math.random() * 999999);
+
+    const afterPrompt = isParty
+      ? 'Photorealistic party event setup inside ' + spaceDetails + ', decorated for ' + vibeText + ' with balloons, floral arch, themed backdrop, table centerpieces, and warm string lights, clean aesthetic without text or words, event photography'
+      : (isRoom
+          ? 'Photorealistic interior design makeover of ' + spaceDetails + ', decorated in ' + vibeText + ' aesthetic with framed custom wall art, warm natural lighting, architectural digest photography'
+          : 'Photorealistic single full-body studio fashion photo of ' + spaceDetails + ', styled with ' + vibeText + ' aesthetic layers and custom graphic print, clean solid background, single outfit centered');
+
+    const artPrompt = 'Flat edge-to-edge printable wall art poster in ' + vibeText + ' style inspired by ' + spaceDetails + ', clean gallery print, no frame, no wall';
+
+    async function fetchSecureImage(promptText, width, height, seed) {
+      const res = await fetch(EDGE_URL, {
+        method: 'POST',
+        headers: authHeaders,
+        body: JSON.stringify({ type: 'image', prompt: promptText, width, height, seed })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.image) {
+        throw new Error(data.error || 'Edge function error ' + res.status);
+      }
+      return data.image;
+    }
+
+    const [afterUrl, artUrl] = await Promise.all([
+      fetchSecureImage(afterPrompt, 768, 512, seed1),
+      fetchSecureImage(artPrompt, 512, 680, seed2)
+    ]);
+
+    document.getElementById('after-preview').src = afterUrl;
+    document.getElementById('printable-thumb').src = artUrl;
+    await window.refreshUserState();
+
+              // Show Suggested Decorations list
+    const decorCard = document.getElementById('decor-card');
+    const decorListEl = document.getElementById('decor-suggestions');
+    if (decorCard && decorListEl) {
+      if (suggestedDecor.length > 0) {
+        decorCard.style.display = 'block';
+        decorListEl.innerHTML = suggestedDecor
+          .map(item => `<li style="padding: 8px 0; border-bottom: 1px solid #1E293B;">✨ ${item}</li>`)
+          .join('');
+      } else {
+        decorCard.style.display = 'none';
+      }
+    }
+
+  // 3. Update Room Palette Swatches with Gemini's extracted colors
+    if (extractedColors) {
+      const container = document.getElementById('palette-container');
+      container.innerHTML = '';
+      extractedColors.forEach(function(hex) {
+        const swatch = document.createElement('button');
+        swatch.className = 'swatch-btn';
+        swatch.style.background = hex;
+        swatch.textContent = hex;
+        swatch.onclick = function() { window.copyHex(hex); };
+        container.appendChild(swatch);
+      });
+    }
+
+    window.showToast('✨ Real AI Makeover, Printable Art & Room Palette ready!');
+  } catch (err) {
+    window.showToast('Error: ' + err.message);
+    console.error(err);
+  } finally {
+    btn.textContent = '✨ Generate Preview & Printable Art';
+    btn.disabled = false;
+  }
+};
+
+window.copyHex = function(hex) {
+  navigator.clipboard.writeText(hex);
+  window.showToast('Copied ' + hex + ' to clipboard!');
+};
+
+window.downloadPrintable = function() {
+  const link = document.createElement('a');
+  link.href = document.getElementById('printable-thumb').src;
+  link.download = 'Sterling-Printable-300DPI.png';
+  link.click();
+  window.showToast('Downloaded printable PNG!');
+};
+
+window.openBountyModal = function() { document.getElementById('bounty-modal').classList.remove('hidden'); };
+window.closeBountyModal = function() { document.getElementById('bounty-modal').classList.add('hidden'); };
+
+// ==========================================
+// 5. "CAN'T FIND IT" BOARD + LIVE SUPABASE DB
+// ==========================================
+window.loadBounties = async function() {
+  try {
+    const { data, error } = await sb
+      .from('cant_find_requests')
+      .select('*, item_suggestions(*)')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Load error:', error);
+    } else if (Array.isArray(data)) {
+      bountyPosts = data.map(function(row) {
+        return Object.assign({}, row, { suggestions: row.item_suggestions || [] });
+      });
+    }
+  } catch (e) {
+    console.error('Load error:', e);
+  }
+  window.renderBounties();
+};
+
+let bountyPosts = [];
+
+window.submitBountyRequest = async function() {
+  const title = document.getElementById('req-title').value.trim();
+  const desc = document.getElementById('req-desc').value.trim();
+  const budget = document.getElementById('req-budget').value || 80;
+  const country = document.getElementById('req-country').value.trim() || 'Global';
+  const img = document.getElementById('after-preview').src;
+
+  if (!title) return window.showToast('Enter an item name first.');
+
+  const newPost = {
+    id: Date.now().toString(),
+    item_title: title,
+    description: desc || 'Looking for this exact piece from my Sterling preview.',
+    reference_image_url: img,
+    max_budget: budget,
+    country: country,
+    suggestions: new Array()
+  };
+
+   try {
+    const { data: savedRows, error } = await sb
+      .from('cant_find_requests')
+      .insert([{
+        item_title: title,
+        description: newPost.description,
+        reference_image_url: img,
+        max_budget: budget,
+        country: country
+      }])
+      .select();
+
+    if (error) {
+      console.error('Insert error:', error);
+    } else if (savedRows && savedRows[0]) {
+      newPost.id = savedRows[0].id;
+    }
+  } catch (e) {
+    console.error('Insert error:', e);
+  }
+
+
+  bountyPosts.unshift(newPost);
+  document.getElementById('req-title').value = '';
+  document.getElementById('req-desc').value = '';
+  window.closeBountyModal();
+  window.switchTab('bounty');
+  window.showToast('Posted to Can\'t Find It Board!');
+};
+
+window.addHelperLink = async function(postId) {
+  const input = document.getElementById('reply-' + postId);
+  const url = input.value.trim();
+  if (!url) return window.showToast('Paste a store or creator link first.');
+
+    try {
+    const { error } = await sb
+      .from('item_suggestions')
+      .insert([{
+        request_id: postId,
+        helper_name: 'Community Finder',
+        product_link: url,
+        notes: 'Suggested match'
+      }]);
+
+    if (error) console.error('Reply error:', error);
+  } catch (e) {
+    console.error('Reply error:', e);
+  }
+
+  const post = bountyPosts.find(function(p) { return p.id === postId; });
+  if (post) {
+    post.suggestions.push({ helper_name: 'You (Finder)', product_link: url, notes: 'Suggested match' });
+    window.renderBounties();
+    window.showToast('Match link added!');
+  }
+};
+
+window.renderBounties = function() {
+  document.getElementById('bounty-count').textContent = bountyPosts.length;
+  const feed = document.getElementById('bounty-feed');
+  feed.innerHTML = '';
+
+  bountyPosts.forEach(function(post) {
+    const card = document.createElement('div');
+    card.className = 'bounty-card';
+
+    const top = document.createElement('div');
+    const imgWrap = document.createElement('div');
+    imgWrap.className = 'bounty-img-wrap';
+
+    const img = document.createElement('img');
+    img.src = post.reference_image_url;
+    img.alt = post.item_title;
+
+    const tag = document.createElement('span');
+    tag.className = 'budget-tag';
+    tag.textContent = '💰 $' + post.max_budget + ' • 📍 ' + post.country;
+
+    imgWrap.appendChild(img);
+    imgWrap.appendChild(tag);
+
+    const body = document.createElement('div');
+    body.className = 'bounty-body';
+
+    const h3 = document.createElement('h3');
+    h3.textContent = post.item_title;
+
+    const p = document.createElement('p');
+    p.className = 'subtitle';
+    p.textContent = post.description;
+
+    const matchesBox = document.createElement('div');
+    matchesBox.style.marginTop = '14px';
+
+    const matchesHeader = document.createElement('div');
+    matchesHeader.className = 'eyebrow';
+    matchesHeader.style.color = '#94A3B8';
+    matchesHeader.textContent = 'Community Matches (' + post.suggestions.length + ')';
+    matchesBox.appendChild(matchesHeader);
+
+    if (post.suggestions.length === 0) {
+      const empty = document.createElement('p');
+      empty.style.fontSize = '12px';
+      empty.style.color = '#64748B';
+      empty.style.marginTop = '6px';
+      empty.textContent = 'No links yet — be the first to help find this!';
+      matchesBox.appendChild(empty);
+    } else {
+      post.suggestions.forEach(function(s) {
+        const row = document.createElement('div');
+        row.className = 'suggestion-item';
+
+        const txt = document.createElement('span');
+        const bold = document.createElement('strong');
+        bold.style.color = '#818CF8';
+        bold.textContent = s.helper_name + ': ';
+        txt.appendChild(bold);
+        txt.appendChild(document.createTextNode(s.notes));
+
+        const a = document.createElement('a');
+        a.href = s.product_link;
+        a.target = '_blank';
+        a.className = 'view-link';
+        a.textContent = 'View ↗';
+
+        row.appendChild(txt);
+        row.appendChild(a);
+        matchesBox.appendChild(row);
+      });
+    }
+
+    body.appendChild(h3);
+    body.appendChild(p);
+    body.appendChild(matchesBox);
+    top.appendChild(imgWrap);
+    top.appendChild(body);
+
+    const replyBar = document.createElement('div');
+    replyBar.className = 'reply-bar';
+
+    const input = document.createElement('input');
+    input.type = 'url';
+    input.id = 'reply-' + post.id;
+    input.placeholder = 'Paste store or creator link...';
+
+    const btn = document.createElement('button');
+    btn.className = 'btn-submit-sm';
+    btn.textContent = 'Submit';
+    btn.onclick = function() { window.addHelperLink(post.id); };
+
+    replyBar.appendChild(input);
+    replyBar.appendChild(btn);
+
+    card.appendChild(top);
+    card.appendChild(replyBar);
+    feed.appendChild(card);
+  });
+};
+
+window.showToast = function(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  setTimeout(function() { t.classList.add('hidden'); }, 3500);
+};
+
+// Boot App
+window.loadSamplePhoto();
+window.updateVibePreview();
+window.loadBounties();
+
+  </script>
+</body>
+</html>
