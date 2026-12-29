@@ -472,11 +472,30 @@ input[type="range"] { flex: 1; accent-color: var(--indigo); cursor: ew-resize; }
 <footer style="max-width: 1150px; margin: 40px auto 0; padding: 24px 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;">
   <div>© 2026 <strong>S ARABIAN LTD</strong> (Company No. 17377405) · Registered Office: 61a Bridge Street, 61 Bridge Street, Kington, United Kingdom, HR5 3DJ.</div>
   <div style="display: flex; gap: 16px;">
+    <button class="link-btn" onclick="openContactModal()">Contact Us</button>
     <button class="link-btn" onclick="showLegal('privacy')">Privacy Policy (UK GDPR)</button>
     <button class="link-btn" onclick="showLegal('terms')">Terms of Service</button>
     <button class="link-btn" onclick="showLegal('refund')">Refund Policy</button>
   </div>
 </footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal-backdrop hidden" id="contact-modal">
+  <div class="modal-box">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+      <h3>Contact Sterline Support</h3>
+      <button onclick="closeContactModal()" style="background:none; border:none; color:#94A3B8; font-size:22px; cursor:pointer;">&times;</button>
+    </div>
+    <p class="subtitle" style="margin-bottom: 8px;">Operated by <strong>S ARABIAN LTD</strong> (Company No. 17377405).</p>
+    <p style="font-size: 12px; color: #A5B4FC; margin-bottom: 14px;">Direct Email: <strong>support@sterline.org</strong></p>
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <input type="email" id="contact-email" placeholder="Your email address" />
+      <input type="text" id="contact-subject" placeholder="Subject (e.g. Billing, Account, Feedback)" />
+      <textarea id="contact-message" rows="4" placeholder="How can we help you?"></textarea>
+      <button class="btn-primary" style="margin-top: 4px;" onclick="submitContactMessage()">Send Message</button>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js"></script>
   <script>
@@ -1156,3 +1175,4 @@ window.loadBounties();
   </script>
 </body>
 </html>
+
