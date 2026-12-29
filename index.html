@@ -576,11 +576,43 @@ window.handleAuthSubmit = async function() {
 
 window.showLegal = function(type) {
   const msgs = {
-    privacy: 'Privacy Policy (UK GDPR) — S ARABIAN LTD (Company No. 17377405, 61a Bridge Street, 61 Bridge Street, Kington, United Kingdom, HR5 3DJ) collects your email and uploaded images solely to generate AI previews. Payments are processed securely by PayPal. Request data deletion anytime via support.',
+    privacy: 'Privacy Policy (UK GDPR) — S ARABIAN LTD (Company No. 17377405, 61a Bridge Street, 61 Bridge Street, Kington, United Kingdom, HR5 3DJ) collects your email and uploaded images solely to generate AI previews. Payments are processed securely by PayPal. Request data deletion anytime at support@sterline.org.',
     terms: 'Terms of Service — Sterline Pro subscriptions ($15/mo) include up to 50 AI generations per month. Operated by S ARABIAN LTD, registered in England & Wales.',
-    refund: 'Refund Policy — You may pause or cancel your PayPal subscription anytime before the next billing cycle. Unused partial periods are non-refundable once AI generation credits have been used.'
+    refund: 'Refund Policy — You may pause or cancel your PayPal subscription anytime before the next billing cycle. Unused partial periods are non-refundable once AI generation credits have been used. Contact support@sterline.org for billing help.'
   };
   alert(msgs[type]);
+};
+
+window.openContactModal = function() {
+  if (typeof currentUser !== 'undefined' && currentUser?.email) {
+    document.getElementById('contact-email').value = currentUser.email;
+  }
+  document.getElementById('contact-modal').classList.remove('hidden');
+};
+
+window.closeContactModal = function() {
+  document.getElementById('contact-modal').classList.add('hidden');
+};
+
+window.submitContactMessage = async function() {
+  const email = document.getElementById('contact-email').value.trim();
+  const subject = document.getElementById('contact-subject').value.trim() || 'General Inquiry';
+  const message = document.getElementById('contact-message').value.trim();
+
+  if (!email || !message) return window.showToast('Please enter your email and message.');
+
+  const { error } = await sb.from('support_messages').insert([{
+    sender_email: email,
+    subject: subject,
+    message: message
+  }]);
+
+  if (error) return window.showToast('Error sending message: ' + error.message);
+
+  window.closeContactModal();
+  document.getElementById('contact-subject').value = '';
+  document.getElementById('contact-message').value = '';
+  window.showToast('✅ Message sent! S ARABIAN LTD support will reply from support@sterline.org.');
 };
 
 if (window.paypal) {
@@ -1175,4 +1207,5 @@ window.loadBounties();
   </script>
 </body>
 </html>
+
 
